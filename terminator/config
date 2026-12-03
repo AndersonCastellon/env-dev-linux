@@ -1,0 +1,50 @@
+[global_config]
+  geometry_hinting = True
+  enabled_plugins = CurrDirOpen, LaunchpadBugURLHandler, LaunchpadCodeURLHandler, APTURLHandler, ActivityWatch, HistorySidebar
+[keybindings]
+  # Let tmux own tabs, splits, pane navigation, and zoom.
+  # Terminator keeps only window-level actions (copy/paste, search, font zoom, F11, reset, Ctrl+Shift+Q/I).
+  go_left = None
+  go_right = None
+  go_up = None
+  go_down = None
+  go_next = None
+  go_prev = None
+  new_tab = None
+  next_tab = None
+  prev_tab = None
+  move_tab_left = None
+  move_tab_right = None
+  cycle_next = None
+  cycle_prev = None
+  split_horiz = None
+  split_vert = None
+  split_auto = None
+  toggle_zoom = None
+  close_term = None
+  layout_launcher = None
+  help = None
+  edit_tab_title = None
+  edit_terminal_title = None
+  edit_window_title = None
+[profiles]
+  [[default]]
+    background_darkness = 0.8
+    background_type = transparent
+    cursor_shape = underline
+    foreground_color = "#ffffff"
+    show_titlebar = False
+    palette = "#000000:#cd0000:#00cd00:#cdcd00:#0000cd:#cd00cd:#00cdcd:#faebd7:#404040:#ff0000:#00ff00:#ffff00:#0000ff:#ff00ff:#00ffff:#ffffff"
+    copy_on_selection = True
+    use_system_font = False
+    font = IosevkaTerm Nerd Font 11
+[layouts]
+  [[default]]
+    [[[window0]]]
+      type = Window
+      parent = ""
+    [[[child1]]]
+      type = Terminal
+      parent = window0
+      profile = default
+[plugins]

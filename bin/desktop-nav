@@ -1,0 +1,21 @@
+#!/usr/bin/env bash
+# Navigate a 2x2 virtual desktop grid on KWin (1 2 / 3 4) via DBus.
+# Usage: desktop-nav {left|right|up|down}
+set -euo pipefail
+
+dir="${1:-}"
+cur="$(qdbus6 org.kde.KWin /KWin currentDesktop)"
+
+case "$cur:$dir" in
+  1:right) target=2 ;;
+  1:down)  target=3 ;;
+  2:left)  target=1 ;;
+  2:down)  target=4 ;;
+  3:right) target=4 ;;
+  3:up)    target=1 ;;
+  4:left)  target=3 ;;
+  4:up)    target=2 ;;
+  *) exit 0 ;;
+esac
+
+qdbus6 org.kde.KWin /KWin setCurrentDesktop "$target" >/dev/null

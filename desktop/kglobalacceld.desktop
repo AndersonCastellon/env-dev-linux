@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=KGlobalAccel Daemon
+Comment=Global shortcut daemon required by kwin_x11 (Alt+Tab and window shortcuts)
+Exec=/usr/lib/x86_64-linux-gnu/libexec/kglobalacceld
+OnlyShowIn=LXQt;
+X-LXQt-Need-Tray=false
