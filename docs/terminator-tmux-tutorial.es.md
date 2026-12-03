@@ -77,6 +77,7 @@ Configurados en [`tmux/.tmux.conf`](../tmux/.tmux.conf):
 | `Alt + v` | Dividir verticalmente (izq / der) en la carpeta actual |
 | `Alt + s` | Dividir horizontalmente (arriba / abajo) en la carpeta actual |
 | `Ctrl + h/j/k/l` | Moverte entre paneles de `tmux` **y splits de Neovim** |
+| `Ctrl+b` luego `Ctrl+l` | Limpiar pantalla (`Ctrl+l` solo ahora mueve al panel derecho; también sirve `clear`) |
 | `Alt + z` | **Zoom:** maximizar / restaurar el panel actual |
 | `Alt + w` | Cerrar el panel actual (pide confirmación `y/n`) |
 | `Ctrl+b` luego `Ctrl+flechas` | Redimensionar el panel actual |
