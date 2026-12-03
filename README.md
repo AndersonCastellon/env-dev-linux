@@ -247,3 +247,4 @@ Run these checks on any configured host to confirm everything is healthy:
 | [`termux/termux.properties`](termux/termux.properties) | Termux extra-keys & UI config tuned for `tmux` and Neovim | `~/.termux/termux.properties` |
 | [`scripts/install-termux.sh`](scripts/install-termux.sh) | Idempotent Android Termux installer (openssh/mosh, Nerd Font, `pc`/`vps` aliases, widgets) | — |
 | [`docs/termux-android.md`](docs/termux-android.md) | Step-by-step Android Termux + Mosh + Tailscale guide | — |
+| [`docs/headroom-proxy.md`](docs/headroom-proxy.md) | Headroom proxy setup for `claude`, `codex`, `gentle-shell` and why `agy` is excluded | — |
