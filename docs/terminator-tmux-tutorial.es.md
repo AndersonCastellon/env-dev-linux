@@ -67,7 +67,7 @@ Configurados en [`tmux/.tmux.conf`](../tmux/.tmux.conf):
 | :--- | :--- |
 | `Alt + t` | Crear una tab nueva en la carpeta actual |
 | `Alt + q` | Cerrar la tab completa (pide confirmación `y/n`) |
-| `Alt + 1..4` | Saltar directo a la tab 1..4 |
+| `Alt + 1..9` | Saltar directo a la tab 1..4 |
 | `Alt + ←` / `Alt + →` | Tab anterior / siguiente |
 | `Ctrl+b` luego `,` | Renombrar la tab actual (ej. nombre del proyecto) |
 
@@ -115,7 +115,7 @@ Para evitar colisiones, Terminator solo conserva acciones de ventana:
 
 ```text
 SESIONES tmux   tmux new -A -s trabajo | tmux ls | Alt+d (detach) | Ctrl+b s (cambiar)
-TABS (proy.)    Alt+t (nueva) | Alt+q (cerrar) | Ctrl+b , (renombrar) | Alt+1..4 / ←/→ (saltar)
+TABS (proy.)    Alt+t (nueva) | Alt+q (cerrar) | Ctrl+b , (renombrar) | Alt+1..9 / ←/→ (saltar)
 SPLITS          Alt+v (vert)  | Alt+s (horiz) | Alt+z (zoom) | Alt+w (cerrar) | Ctrl+hjkl
 COPIA tmux      Mouse (auto)  | Ctrl+Alt+c (scroll/copiar) | Ctrl+Alt+v (pegar)
 TERMINATOR      Ctrl++ / - / 0 (fuente) | Ctrl+Shift+F (buscar) | Ctrl+Shift+Q (cerrar)
