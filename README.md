@@ -180,7 +180,7 @@ Inside `tmux`, switch tabs by **tapping their name on the bottom bar** (via `mou
 
 | Shortcut | Action |
 | :--- | :--- |
-| `Alt + 1..9` | Jump directly to window 1..4 |
+| `Alt + 1..9` | Jump directly to window 1..9 |
 | `Alt + Left` / `Alt + Right` | Previous / next window |
 | `Alt + t` | Open a new window in the current directory |
 | `Alt + q` | Close the current window (with confirmation) |
