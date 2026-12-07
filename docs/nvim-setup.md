@@ -36,6 +36,7 @@ Ensure `~/.local/bin` is in your `$PATH` (and Node.js is available for npm-based
 | [`nvim/lua/plugins/web.lua`](../nvim/lua/plugins/web.lua) | `html`, `cssls`, and `emmet_language_server` LSPs |
 | [`nvim/lua/plugins/python-tools.lua`](../nvim/lua/plugins/python-tools.lua) | Uses `basedpyright` and `sqlfluff` from `$PATH` (`uv`) instead of Mason |
 | [`nvim/lua/plugins/tmux.lua`](../nvim/lua/plugins/tmux.lua) | `vim-tmux-navigator` (`Ctrl+h/j/k/l` across Neovim splits and tmux panes) |
+| [`nvim/lua/plugins/smear-cursor.lua`](../nvim/lua/plugins/smear-cursor.lua) | `smear-cursor.nvim` (animated smear cursor trail on jumps and window switches) |
 | [`nvim/TUTORIAL.es.md`](../nvim/TUTORIAL.es.md) | Complete practical keyboard shortcut tutorial in Spanish |
 
 ## Daily Keyboard Tutorial
