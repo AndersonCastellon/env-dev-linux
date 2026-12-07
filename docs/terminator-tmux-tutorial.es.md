@@ -126,18 +126,8 @@ ESCRITORIOS     Ctrl+Alt+hjkl / flechas (2x2) | Alt+Tab (ventanas)
 
 ---
 
-## 7. Tema oscuro (negro real)
+## 7. Tema oscuro
 
-- **tmux:** barra de estado y mensajes en `#000000` con acentos Catppuccin Mocha. No requiere plugins:
-
-| Elemento | Color |
-| :--- | :--- |
-| Tab activa (número + nombre) | Azul `#89b4fa` + fondo gris `#313244` |
-| Sesión (izquierda) | Malva `#cba6f7` |
-| Prefijo `Ctrl+b` activo | Durazno `#fab387` (muestra `PREFIX`) |
-| Panel activo (borde) | Verde `#a6e3a1` |
-| Tab con actividad / campana | Amarillo `*` / Rojo `!` |
-| Tab con zoom | `Z` en durazno |
-
+- **tmux:** barra de estado minimalista (`colour235`/`colour39`) con los estilos nativos de mensajes y confirmaciones (franja inferior amarilla por defecto).
 - **Terminator:** el perfil `default` usa fondo sólido `#000000` y texto `#cdd6f4` (sin transparencia).
 - Requiere una Nerd Font (ya configurada: IosevkaTerm Nerd Font).
