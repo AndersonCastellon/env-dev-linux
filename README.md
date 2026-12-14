@@ -277,3 +277,4 @@ Run these checks on any configured host to confirm everything is healthy:
 | [`scripts/install-termux.sh`](scripts/install-termux.sh) | Idempotent Android Termux installer (openssh/mosh, Nerd Font, `pc`/`vps` aliases, widgets) | — |
 | [`docs/termux-android.md`](docs/termux-android.md) | Step-by-step Android Termux + Mosh + Tailscale guide | — |
 | [`docs/headroom-proxy.md`](docs/headroom-proxy.md) | Headroom proxy setup for `claude`, `codex`, `gentle-shell` and why `agy` is excluded | — |
+| [`docs/recommended-skills.md`](docs/recommended-skills.md) | Catalog of installed agent skills across `agy`, `gentle-shell`, `claude`, and `codex` | — |
