@@ -23,7 +23,9 @@ Ensure `~/.local/bin` is in your `$PATH` (and Node.js is available for npm-based
    - **tree-sitter CLI** (`tree-sitter/tree-sitter`) for compiling syntax parsers.
 3. **Python tools via `uv`:** `basedpyright` and `sqlfluff` are installed with `uv tool install` so Mason does not require `python3-venv` on Debian/Ubuntu hosts (`nvim/lua/plugins/python-tools.lua`).
 4. **Symlink config:** `~/.config/nvim` points to `nvim/` in this repository, so `git pull` updates the editor configuration immediately.
-5. **Headless sync:** `nvim --headless "+Lazy! sync" +qa` installs the locked plugins, followed by Mason language servers.
+5. **Headless sync:** `nvim --headless "+Lazy! sync" +qa` installs the locked plugins, followed by Mason language servers (including `lua-language-server`).
+6. **nvm over SSH:** the script sources `~/.nvm/nvm.sh` itself, because non-interactive SSH shells do not load `.bashrc` and Mason's npm-based servers fail with `Could not find executable "npm"` otherwise. Run `./scripts/provision-tools.sh` (nvm/Node) before this script on a fresh host.
+7. **Fresh VPS:** `unzip` and `gcc` are mandatory (tree-sitter CLI is a zip; parsers are compiled). Install them with `sudo apt install -y --no-install-recommends ripgrep gcc unzip` before running the script, or it aborts midway.
 
 ## What Is Included
 

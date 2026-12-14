@@ -40,6 +40,11 @@ export PATH="$LOCAL_BIN:$PATH"
 log() { printf '\n==> %s\n' "$*"; }
 have() { command -v "$1" >/dev/null 2>&1; }
 
+# Mason installs npm-based servers: load nvm so non-interactive shells (ssh host cmd) find npm.
+export NVM_DIR="${NVM_DIR:-$HOME/.nvm}"
+# shellcheck disable=SC1091
+[[ -s "$NVM_DIR/nvm.sh" ]] && . "$NVM_DIR/nvm.sh"
+
 latest_tag() {
   curl -fsSL "https://api.github.com/repos/$1/releases/latest" \
     | python3 -c "import json,sys; print(json.load(sys.stdin)['tag_name'])"
@@ -124,7 +129,7 @@ if [[ $SKIP_SYNC -eq 0 ]]; then
   nvim --headless "+Lazy! sync" +qa
   log "Installing Mason language servers (headless)"
   nvim --headless "+lua require('lazy').load({plugins={'mason.nvim'}})" \
-    "+MasonInstall vtsls html-lsp css-lsp emmet-language-server dockerfile-language-server docker-compose-language-service hadolint json-lsp prettier stylua shfmt marksman markdownlint-cli2 markdown-toc yaml-language-server taplo tailwindcss-language-server ruff" \
+    "+MasonInstall vtsls html-lsp css-lsp emmet-language-server dockerfile-language-server docker-compose-language-service hadolint json-lsp prettier stylua shfmt marksman markdownlint-cli2 markdown-toc yaml-language-server taplo tailwindcss-language-server ruff lua-language-server" \
     "+sleep 60" +qa || true
 fi
 
