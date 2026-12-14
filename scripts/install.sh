@@ -12,6 +12,11 @@ fi
 ln -sfn "$REPO_DIR/tmux/.tmux.conf" "$HOME/.tmux.conf"
 echo "Linked ~/.tmux.conf -> $REPO_DIR/tmux/.tmux.conf"
 
+# Clipboard helper referenced by `copy-command` in tmux.conf
+mkdir -p "$HOME/.config/tmux"
+ln -sfn "$REPO_DIR/tmux/copy-to-clipboard.sh" "$HOME/.config/tmux/copy-to-clipboard.sh"
+echo "Linked ~/.config/tmux/copy-to-clipboard.sh -> $REPO_DIR/tmux/copy-to-clipboard.sh"
+
 # Remove legacy agentes wrapper/service if present from older versions
 rm -f "$HOME/.local/bin/agentes"
 if [[ -L "$HOME/.config/systemd/user/tmux-agentes.service" || -f "$HOME/.config/systemd/user/tmux-agentes.service" ]]; then
