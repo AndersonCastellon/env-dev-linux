@@ -142,7 +142,35 @@ All `tmux` options live in [`tmux/.tmux.conf`](tmux/.tmux.conf):
 
 ---
 
-## Connecting from Mobile (Moshi / TermRover / Moke)
+## Keep the Desktop X11 Clipboard Available Across Remote Attaches
+
+The installed `~/.tmux.conf` removes only the default `DISPLAY` entry from
+the global `update-environment` option. Sessions that inherit this policy keep
+the host display available to new panes and windows: a headless SSH or Mosh
+attach no longer masks it, and an X11-forwarded attach no longer replaces it
+with the forwarded `DISPLAY`. Session overrides of `update-environment` are
+respected, and other attach-time updates, such as `SSH_AUTH_SOCK`, still work.
+An existing server can load the change with `tmux source-file ~/.tmux.conf`
+without restarting sessions.
+
+If the server started from a remote shell first, or if the desktop's `DISPLAY`
+changes, run these commands from a terminal on the X11 desktop hosting tmux:
+
+```bash
+tmux set-environment -g DISPLAY "$DISPLAY"
+tmux set-environment -u -t agents DISPLAY
+```
+
+Replace `agents` with the session name and repeat the second command for any
+other affected session. It clears a stale session-local `-DISPLAY` marker or
+old override so new processes inherit the server value. Already running
+processes keep their original environment. This only preserves access to the
+host's X11 clipboard; it does not sync the remote client's clipboard. Remote
+clipboard sync via OSC 52 depends on the client terminal's support.
+
+---
+
+## Connecting from Mobile (Mosh / TermRover / Moke)
 
 1. Make sure **Tailscale** is turned on in your phone.
 2. Create a new host in your Mosh client:
@@ -193,7 +221,8 @@ Inside `tmux`, switch tabs by **tapping their name on the bottom bar** (via `mou
 
 ### Copying Text Easily
 
-- **With mouse:** Drag to select text and release — it copies automatically to both the `tmux` buffer and your system clipboard (`xclip` on X11, `wl-copy` on Wayland, or OSC 52 over Mosh/SSH). *(Tip: holding `Shift` while dragging uses your terminal's native selection.)*
+- **In Terminator:** Hold `Shift` and drag to copy visible text using the terminal's own selection. Paste with `Ctrl+Shift+V`.
+- **Inside tmux:** Press and release `Ctrl+b`, then drag and release to copy through tmux, even in an app that uses the mouse. Dragging without the prefix keeps the app's normal mouse behavior. tmux always keeps its own copy; desktop clipboard sync depends on the clipboard helper or the terminal's OSC 52 support.
 - **With keyboard:**
   1. Press `Ctrl + Alt + c` to enter copy mode (move with arrow keys or `PgUp`/`PgDn`).
   2. Press `v` to start selecting.

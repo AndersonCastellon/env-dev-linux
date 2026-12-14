@@ -88,13 +88,16 @@ Configurados en [`tmux/.tmux.conf`](../tmux/.tmux.conf):
 ### Copiar, pegar y scrollback (50.000 líneas)
 | Atajo | Acción |
 | :--- | :--- |
-| Arrastrar con el mouse | Copia automático al buffer de `tmux` y al portapapeles |
-| `Shift` + arrastrar | Selección nativa de Terminator |
-| `Ctrl + Alt + c` | Entrar en **modo copia/scroll** (`↑/↓`, `PgUp/PgDn`, `g/G`) |
+| `Shift` + arrastrar en Terminator | Copia el texto visible con la selección nativa de Terminator |
+| `Ctrl+b`, soltá, y después arrastrá | Fuerza la selección de `tmux` y copia al soltar, incluso si el agente usa el mouse |
+| Arrastrar sin atajos | Conserva la selección del agente, si la ofrece. Si la app no captura el mouse, copia con `tmux` |
+| `Ctrl + Alt + c` o `Ctrl+b`, luego `[` | Entrar en **modo copia/scroll** (`↑/↓`, `PgUp/PgDn`, `g/G`) |
 | `v` → `Enter` (en modo copia) | Seleccionar con teclado, copiar y salir |
 | `?texto` o `/texto` (en modo copia) | Buscar arriba / abajo en la salida (`n` / `N` para navegar) |
 | `Ctrl + Alt + v` | Pegar desde el buffer de `tmux` |
-| `Ctrl + Shift + V` | Pegar desde el portapapeles de Linux |
+| `Ctrl + Shift + V` | Pegar desde el portapapeles del escritorio en Terminator |
+
+Si la copia de `tmux` solo aparece al pegar con `Ctrl + Alt + v`, la selección funcionó: lo que no llegó fue la copia al portapapeles del escritorio. En remoto, esa transferencia depende del cliente.
 
 ---
 
