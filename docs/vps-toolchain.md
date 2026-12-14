@@ -34,6 +34,8 @@ reproduce the toolchain on another host with `scripts/provision-tools.sh`.
 ## Resource watch-list
 
 On low-memory / no-swap hosts, consider disabling unused system services:
-`ModemManager`, `multipathd`, `udisks2`, `fwupd`, `upower`.
+`ModemManager`, `multipathd`, `udisks2`, `fwupd`, `upower`
+(`sudo ./scripts/vps-hardening.sh --apply --swap 2G --services`).
+`multipathd.socket` and the static `fwupd` unit may still wake on demand.
 
 Re-run `scripts/audit-vps.sh` to refresh these numbers.
