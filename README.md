@@ -150,8 +150,14 @@ the host display available to new panes and windows: a headless SSH or Mosh
 attach no longer masks it, and an X11-forwarded attach no longer replaces it
 with the forwarded `DISPLAY`. Session overrides of `update-environment` are
 respected, and other attach-time updates, such as `SSH_AUTH_SOCK`, still work.
-An existing server can load the change with `tmux source-file ~/.tmux.conf`
-without restarting sessions.
+On upgrade, run `./scripts/install.sh` to install the clipboard helper, then
+load the change with `tmux source-file ~/.tmux.conf` without restarting sessions.
+The installer preserves an existing custom helper rather than overwriting it.
+If the helper is missing or not executable at reload, tmux keeps native copy
+and OSC 52 instead; install the helper and reload again for desktop clipboard
+integration. The helper uses explicitly supplied or tmux-global display and
+authority values, never guesses another desktop or an X cookie. If a selected
+Wayland socket is unavailable, it does not fall back to X11.
 
 If the server started from a remote shell first, or if the desktop's `DISPLAY`
 changes, run these commands from a terminal on the X11 desktop hosting tmux:
